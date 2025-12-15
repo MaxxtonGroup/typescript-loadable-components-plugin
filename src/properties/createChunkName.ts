@@ -7,6 +7,7 @@
  */
 import * as ts from 'typescript';
 import * as vm from 'vm';
+
 import { State } from '../State';
 
 // https://github.com/webpack/webpack/blob/3f135f59b04b7a85e50564d882f860db67a754bf/lib/javascript/JavascriptParser.js#L91
@@ -162,14 +163,13 @@ export function createChunkName(
   }
 
   return ts.factory.createMethodDeclaration(
-    void 0,
-    void 0,
-    void 0,
+    undefined,
+    undefined,
     'chunkName',
-    void 0,
-    void 0,
+    undefined,
+    undefined,
     loader.parameters,
-    void 0,
+    undefined,
     ts.factory.createBlock([ts.factory.createReturnStatement(chunkNameNode)]),
   );
 }

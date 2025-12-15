@@ -1,0 +1,1 @@
+& "C:\tools\Git\bin\bash.exe" -c "cd '/c/git/other/v2/maxxton-typescript-loadable-components-plugin' && npm run build"

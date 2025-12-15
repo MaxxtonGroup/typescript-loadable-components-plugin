@@ -4,6 +4,7 @@
  */
 
 import * as ts from 'typescript';
+
 import { createChunkName } from './properties/createChunkName';
 import { createIsReady } from './properties/createIsReady';
 import { createRequireAsync } from './properties/createRequireAsync';
@@ -11,7 +12,10 @@ import { createRequireSync } from './properties/createRequireSync';
 import { createResolve } from './properties/createResolve';
 import { State } from './State';
 import { LoadableComponentsTransformerOptions } from './types';
-import { getImportCallList, getRealExpression } from './utils';
+import {
+  getImportCallList,
+  getRealExpression,
+} from './utils';
 
 const properties = [
   createChunkName,
@@ -53,7 +57,7 @@ function visitLoadableComponents(state: State, node: ts.Node) {
     properties.map((fn) => fn(state, importList[0], loader)),
     true,
   );
-  return ts.factory.createCallExpression(node.expression, void 0, args);
+  return ts.factory.createCallExpression(node.expression, undefined, args);
 }
 
 export function createLoadableComponentsTransformer(
@@ -69,7 +73,7 @@ export function createLoadableComponentsTransformer(
         node = visitLoadableComponents(state, node);
         return ts.visitEachChild(node, visitor, context);
       };
-      return ts.visitNode(source, visitor);
+      return ts.visitNode(source, visitor) as ts.SourceFile;
     };
   };
 }

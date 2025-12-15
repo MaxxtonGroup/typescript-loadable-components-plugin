@@ -9,7 +9,7 @@ const REQUIRE_SYNC_BODY = ts.factory.createReturnStatement(
   ts.factory.createConditionalExpression(
     ts.factory.createBinaryExpression(
       ts.factory.createTypeOfExpression(
-        ts.factory.createStringLiteral('__webpack_require__'),
+        ts.factory.createIdentifier('__webpack_require__'),
       ),
       ts.SyntaxKind.ExclamationEqualsEqualsToken,
       ts.factory.createStringLiteral('undefined'),
@@ -52,23 +52,21 @@ const REQUIRE_SYNC_BODY = ts.factory.createReturnStatement(
 );
 
 const REQUIRE_SYNC_PROPERTY = ts.factory.createMethodDeclaration(
-  void 0,
-  void 0,
-  void 0,
+  undefined,
+  undefined,
   'requireSync',
-  void 0,
-  void 0,
+  undefined,
+  undefined,
   [
     ts.factory.createParameterDeclaration(
-      void 0,
-      void 0,
-      void 0,
+      undefined,
+      undefined,
       'props',
-      void 0,
-      void 0,
+      undefined,
+      undefined,
     ),
   ],
-  void 0,
+  undefined,
   ts.factory.createBlock([REQUIRE_SYNC_BODY]),
 );
 

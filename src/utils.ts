@@ -18,7 +18,8 @@ export function getImportCallList(body: ts.ConciseBody): ts.CallExpression[] {
   const visitor = (node: ts.Node) => {
     if (
       ts.isCallExpression(node) &&
-      node.expression.kind === ts.SyntaxKind.ImportKeyword
+      (node.expression.kind === ts.SyntaxKind.ImportKeyword ||
+       (typeof (ts as any).isImportCall === 'function' && (ts as any).isImportCall(node)))
     ) {
       imports.push(node);
     }

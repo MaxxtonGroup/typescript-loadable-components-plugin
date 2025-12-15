@@ -1,3 +1,49 @@
+# MAXXTON README
+We forked this repo because of MCMS-4647 and MCMS-11957. 
+We had to upgrade it to ts5 to make sure cms-web can run with ts5.
+And we had to adjust the isReady transformation to fix some empty page issue described in MCMS-4647. (see src/properties/createIsReady.ts for those changes).
+
+To develop/debug with this package follow these steps:
+
+1. ```npm install```
+2. Update static paths in build-on-windows.ps1 and run ```npm run build-on-windows``` (normal build is made for linux/mac i guess)
+3. ```npm link```
+4. Now in your cms-web repo run: ```npm link maxxton-typescript-loadable-components-plugin```
+5. Now if you run ```npm run webpackClient``` in cms-web it will build the js files using this transformation (according to the webpack settings)
+6. You will see this code is added in your bundle js files:
+  ```
+  const MenuView = (0,_loadable_component__WEBPACK_IMPORTED_MODULE_29__["default"])({
+    chunkName() { return "plugins-menu-menu-view-Menu"; },
+    isReady(props) { if ( true && Boolean(__webpack_require__.m[this.resolve(props)]))
+        try {
+            this.requireSync(props);
+            return "true" == "true";
+        }
+        catch (_a) {
+            return "true" !== "true";
+        } return "true" !== "true"; },
+    requireAsync: () => (0,_utils_loadableComponents_util__WEBPACK_IMPORTED_MODULE_30__.loadableRetry)(() => __webpack_require__.e(/*! import() | plugins-menu-menu-view-Menu */ "plugins-menu-menu-view-Menu").then(__webpack_require__.bind(__webpack_require__, /*! ../plugins/menu/menu-view/Menu */ "./src/plugins/menu/menu-view/Menu.tsx"))),
+    requireSync(props) { return  true ? __webpack_require__(this.resolve(props)) : 0; },
+    resolve() { if (true)
+        return /*require.resolve*/(/* webpackChunkName: "plugins-menu-menu-view-Menu" */ /*! ../plugins/menu/menu-view/Menu */ "./src/plugins/menu/menu-view/Menu.tsx");
+    else
+        {} }
+}, {
+    resolveComponent: ({ MenuView }) => MenuView,
+});
+```
+7. If you don't see those chunkName, isReady, requireAsync, etc. fields, then the transformation didn't work and loadable components will be broken.
+
+If you need to publish a new version:
+
+1. ```npm run build-on-windows```
+2. ```npm run test```
+3. ```npm publish```
+
+  
+
+# /MAXXTON README
+
 # typescript-loadable-components-plugin
 
 A custom transformer of typescript that is used to add some necessary properties to loadable-components.
