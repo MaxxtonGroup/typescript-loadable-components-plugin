@@ -4,6 +4,7 @@
  */
 
 import * as ts from 'typescript';
+
 import { State } from '../State';
 
 export function createResolve(
@@ -13,14 +14,13 @@ export function createResolve(
 ): ts.ObjectLiteralElementLike {
   const requestNode = target.arguments[0];
   return ts.factory.createMethodDeclaration(
-    void 0,
-    void 0,
-    void 0,
+    undefined,
+    undefined,
     'resolve',
-    void 0,
-    void 0,
+    undefined,
+    undefined,
     loader.parameters,
-    void 0,
+    undefined,
     ts.factory.createBlock([
       ts.factory.createIfStatement(
         ts.factory.createPropertyAccessExpression(
@@ -33,7 +33,7 @@ export function createResolve(
               ts.factory.createIdentifier('require'),
               'resolveWeak',
             ),
-            void 0,
+            undefined,
             [requestNode],
           ),
         ),
@@ -41,10 +41,10 @@ export function createResolve(
           ts.factory.createCallExpression(
             ts.factory.createCallExpression(
               ts.factory.createIdentifier('eval'),
-              void 0,
+              undefined,
               [ts.factory.createStringLiteral('require.resolve')],
             ),
-            void 0,
+            undefined,
             [requestNode],
           ),
         ),
